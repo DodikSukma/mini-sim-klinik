@@ -8,6 +8,7 @@ use App\Models\DokumenPasien;
 use App\Models\Mdokumen;
 use App\Models\Obat;
 use App\Models\Pasien;
+use App\Models\RekamMedis;
 use App\Models\Resep;
 use Illuminate\Http\Request;
 
@@ -80,8 +81,19 @@ class PasienController extends Controller
             ->orderBy('nama_obat')
             ->get(['id', 'nama_obat', 'satuan', 'stok']);
 
+        // Rekam Medis (EMR) untuk tab Assesmen — gabungkan EMR lama ke halaman ini
+        $rekamMedis = RekamMedis::with(['pasien', 'resepItems.obat'])
+            ->where('pasien_id', $pasien->id)
+            ->where('dokter_id', auth()->id())
+            ->orderByDesc('tanggal')
+            ->get();
+
+        // Pasien list (untuk dropdown select di form input EMR baru)
+        $allPasiens = Pasien::orderBy('nama')->get();
+
         return view('pages.dokter.pasien.dashboard', compact(
-            'pasien', 'mdokumens', 'assesmens', 'cppts', 'reseps', 'obats'
+            'pasien', 'mdokumens', 'assesmens', 'cppts', 'reseps', 'obats',
+            'rekamMedis', 'allPasiens'
         ));
     }
 }

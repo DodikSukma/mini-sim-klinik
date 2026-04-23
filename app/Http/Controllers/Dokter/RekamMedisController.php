@@ -67,7 +67,9 @@ class RekamMedisController extends Controller
                 'status'   => 'success',
                 'message'  => 'Rekam Medis berhasil disimpan. Resep diteruskan ke Apoteker.',
                 'data'     => $emr->load('pasien', 'resepItems.obat'),
-                'redirect' => route('dokter.rekam-medis.index'),
+                'redirect' => $emr->pasien_id
+                    ? route('dokter.pasien.dashboard', $emr->pasien_id)
+                    : route('dokter.rekam-medis.index'),
             ], Response::HTTP_CREATED);
 
         } catch (\Throwable $e) {

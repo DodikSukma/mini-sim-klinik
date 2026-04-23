@@ -4,7 +4,12 @@
 
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="page-title"><i class="fas fa-users text-success me-2"></i>Manajemen User</h3>
+        <div class="d-flex align-items-center gap-3">
+            <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--medical-green),var(--medical-dark-green));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;">
+                <i class="fas fa-users"></i>
+            </div>
+            <h3 class="page-title">Manajemen User</h3>
+        </div>
         <button type="button" class="btn btn-medical" data-bs-toggle="modal" data-bs-target="#modalUser">
             <i class="fas fa-plus me-1"></i>Tambah User
         </button>
@@ -13,7 +18,7 @@
     <div class="card card-medical">
         <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-hover data-table align-middle border-0">
+                <table class="table table-hover data-table align-middle">
                     <thead>
                         <tr>
                             <th>#</th><th>Nama</th><th>Email</th><th>Role</th><th class="text-center">Aksi</th>
@@ -27,31 +32,33 @@
                                 <td>{{ $u->email }}</td>
                                 <td>
                                     @php $badge = [
-                                        'admin' => 'dark',
-                                        'dokter' => 'primary',
-                                        'apoteker' => 'success',
-                                        'pasien' => 'info text-dark',
-                                    ][$u->role] ?? 'secondary'; @endphp
-                                    <span class="badge bg-{{ $badge }}">{{ ucfirst($u->role) }}</span>
+                                        'admin' => 'background:rgba(31,41,55,0.1);color:#1f2937;border:1px solid rgba(31,41,55,0.2);',
+                                        'dokter' => 'background:rgba(59,130,246,0.1);color:#1d4ed8;border:1px solid rgba(59,130,246,0.2);',
+                                        'apoteker' => 'background:rgba(16,185,129,0.1);color:#047857;border:1px solid rgba(16,185,129,0.2);',
+                                        'pasien' => 'background:rgba(6,182,212,0.1);color:#0e7490;border:1px solid rgba(6,182,212,0.2);',
+                                    ][$u->role] ?? 'background:rgba(107,114,128,0.1);color:#4b5563;'; @endphp
+                                    <span class="badge" style="{{ $badge }}">{{ ucfirst($u->role) }}</span>
                                 </td>
                                 <td class="text-center">
-                                    <button class="btn btn-sm btn-light text-primary border-0 btn-edit-user"
-                                            data-id="{{ $u->id }}"
-                                            data-name="{{ $u->name }}"
-                                            data-email="{{ $u->email }}"
-                                            data-role="{{ $u->role }}">
-                                        <i class="fas fa-edit"></i>
-                                    </button>
-                                    @if($u->id !== auth()->id())
-                                        <button class="btn btn-sm btn-light text-danger border-0 btn-confirm-delete"
-                                                data-url="{{ route('admin.users.destroy', $u->id) }}">
-                                            <i class="fas fa-trash"></i>
+                                    <div class="d-inline-flex gap-1">
+                                        <button class="btn-action btn-action-edit btn-edit-user"
+                                                data-id="{{ $u->id }}"
+                                                data-name="{{ $u->name }}"
+                                                data-email="{{ $u->email }}"
+                                                data-role="{{ $u->role }}">
+                                            <i class="fas fa-edit"></i>
                                         </button>
-                                    @endif
+                                        @if($u->id !== auth()->id())
+                                            <button class="btn-action btn-action-delete btn-confirm-delete"
+                                                    data-url="{{ route('admin.users.destroy', $u->id) }}">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        @endif
+                                    </div>
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="text-center text-muted py-3">Belum ada user.</td></tr>
+                            <tr><td colspan="5" class="text-center text-muted py-4">Belum ada user.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -65,9 +72,8 @@
                 <form id="formUser" action="{{ route('admin.users.store') }}" method="POST" class="ajax-form">
                     @csrf
                     <input type="hidden" name="_method" id="userMethod" value="POST">
-
-                    <div class="modal-header align-items-center">
-                        <h5 class="modal-title" id="userTitle"><i class="fas fa-user-plus text-success me-2"></i>Tambah User</h5>
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="userTitle"><i class="fas fa-user-plus me-2" style="color:var(--medical-green);"></i>Tambah User</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
@@ -107,7 +113,7 @@
 <script>
     $(document).on('click', '.btn-edit-user', function () {
         const d = $(this).data();
-        $('#userTitle').html('<i class="fas fa-edit text-success me-2"></i>Edit User');
+        $('#userTitle').html('<i class="fas fa-edit me-2" style="color:var(--medical-green);"></i>Edit User');
         $('#userMethod').val('PUT');
         $('#formUser').attr('action', '{{ url("admin/users") }}/' + d.id);
         $('#uName').val(d.name);
@@ -118,7 +124,7 @@
     });
 
     $('#modalUser').on('hidden.bs.modal', function () {
-        $('#userTitle').html('<i class="fas fa-user-plus text-success me-2"></i>Tambah User');
+        $('#userTitle').html('<i class="fas fa-user-plus me-2" style="color:var(--medical-green);"></i>Tambah User');
         $('#userMethod').val('POST');
         $('#formUser').attr('action', '{{ route("admin.users.store") }}');
         $('#formUser')[0].reset();

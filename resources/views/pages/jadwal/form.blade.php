@@ -3,7 +3,12 @@
 @section('title', 'Tambah Jadwal')
 
 @section('content')
-    <h3 class="page-title"><i class="fas fa-calendar-plus me-2"></i>Tambah Jadwal Praktik</h3>
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--medical-green),var(--medical-dark-green));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;">
+            <i class="fas fa-calendar-plus"></i>
+        </div>
+        <h3 class="page-title">Tambah Jadwal Praktik</h3>
+    </div>
 
     <div class="card card-medical">
         <div class="card-body">
@@ -32,7 +37,7 @@
                     </div>
                 </div>
                 <div class="mt-4 text-end">
-                    <a href="{{ route('dokter.jadwal.index') }}" class="btn btn-secondary">Batal</a>
+                    <a href="{{ route('dokter.jadwal.index') }}" class="btn btn-light border">Batal</a>
                     <button type="submit" class="btn btn-medical">Simpan</button>
                 </div>
             </form>

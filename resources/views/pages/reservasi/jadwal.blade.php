@@ -3,7 +3,12 @@
 @section('title', 'Jadwal Dokter')
 
 @section('content')
-    <h3 class="page-title"><i class="fas fa-calendar me-2"></i>Jadwal Dokter</h3>
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--medical-green),var(--medical-dark-green));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;">
+            <i class="fas fa-calendar"></i>
+        </div>
+        <h3 class="page-title">Jadwal Dokter</h3>
+    </div>
 
     <div class="card card-medical">
         <div class="card-body">
@@ -24,7 +29,7 @@
                                 <td>{{ \Illuminate\Support\Str::substr($j->jam_mulai, 0, 5) }} - {{ \Illuminate\Support\Str::substr($j->jam_selesai, 0, 5) }}</td>
                                 <td class="text-center">{{ $j->kuota }}</td>
                                 <td class="text-center">
-                                    <button class="btn btn-sm btn-medical btn-book"
+                                    <button class="btn btn-medical btn-sm btn-book"
                                             data-jadwal="{{ $j->id }}"
                                             data-dokter="{{ $j->dokter->name ?? '-' }}"
                                             data-hari="{{ $j->hari }}">
@@ -33,7 +38,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="text-center text-muted py-3">Belum ada jadwal dokter aktif.</td></tr>
+                            <tr><td colspan="6" class="text-center text-muted py-4">Belum ada jadwal dokter aktif.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -47,17 +52,15 @@
                 <form action="{{ route('pasien.reservasi.store') }}" method="POST" class="ajax-form">
                     @csrf
                     <input type="hidden" name="jadwal_id" id="bookJadwalId">
-
-                    <div class="modal-header bg-success text-white">
-                        <h5 class="modal-title"><i class="fas fa-calendar-plus me-2"></i>Buat Reservasi</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-calendar-plus me-2" style="color:var(--medical-green);"></i>Buat Reservasi</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
-                        <div class="alert alert-info small mb-3">
-                            Dokter: <strong id="bookDokter">-</strong><br>
-                            Hari Praktik: <strong id="bookHari">-</strong>
+                        <div class="p-3 mb-3 rounded-3" style="background:rgba(6,182,212,0.06);border:1px solid rgba(6,182,212,0.15);">
+                            <small class="d-block text-muted">Dokter: <strong id="bookDokter" class="text-dark">-</strong></small>
+                            <small class="d-block text-muted">Hari Praktik: <strong id="bookHari" class="text-dark">-</strong></small>
                         </div>
-
                         <div class="mb-3">
                             <label class="form-label fw-bold">Tanggal Reservasi</label>
                             <input type="date" name="tanggal_reservasi" min="{{ date('Y-m-d') }}" class="form-control" required>
@@ -68,7 +71,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
                         <button type="submit" class="btn btn-medical">Konfirmasi Reservasi</button>
                     </div>
                 </form>

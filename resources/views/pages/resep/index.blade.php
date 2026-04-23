@@ -3,14 +3,17 @@
 @section('title', 'Antrian Resep (Apoteker)')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="page-title"><i class="fas fa-prescription-bottle text-success me-2"></i>Antrian Resep</h3>
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--medical-green),var(--medical-dark-green));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;">
+            <i class="fas fa-prescription-bottle"></i>
+        </div>
+        <h3 class="page-title">Antrian Resep</h3>
     </div>
 
     <div class="card card-medical">
         <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-hover data-table align-middle border-0">
+                <table class="table table-hover data-table align-middle">
                     <thead>
                         <tr>
                             <th>#</th><th>Tanggal</th><th>Pasien</th><th>Dokter</th>
@@ -37,23 +40,23 @@
                                 </td>
                                 <td class="text-center">
                                     @php $badge = [
-                                        'baru' => 'danger',
-                                        'diproses' => 'primary',
-                                        'siap' => 'warning text-dark',
-                                        'diserahkan' => 'success',
-                                    ][$resep->status] ?? 'secondary'; @endphp
-                                    <span class="badge bg-{{ $badge }}">{{ ucfirst($resep->status) }}</span>
+                                        'baru' => 'background:rgba(239,68,68,0.1);color:#dc2626;border:1px solid rgba(239,68,68,0.2);',
+                                        'diproses' => 'background:rgba(59,130,246,0.1);color:#1d4ed8;border:1px solid rgba(59,130,246,0.2);',
+                                        'siap' => 'background:rgba(245,158,11,0.15);color:#92400e;border:1px solid rgba(245,158,11,0.3);',
+                                        'diserahkan' => 'background:rgba(16,185,129,0.1);color:#047857;border:1px solid rgba(16,185,129,0.2);',
+                                    ][$resep->status] ?? 'background:rgba(107,114,128,0.1);color:#4b5563;'; @endphp
+                                    <span class="badge" style="{{ $badge }}">{{ ucfirst($resep->status) }}</span>
                                 </td>
                                 <td class="text-center">
-                                    <button class="btn btn-sm btn-light text-primary border-0 btn-update-status"
+                                    <button class="btn-action btn-action-edit btn-update-status"
                                             data-id="{{ $resep->id }}"
                                             data-status="{{ $resep->status }}">
-                                        <i class="fas fa-edit"></i> Update
+                                        <i class="fas fa-edit"></i>
                                     </button>
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="7" class="text-center text-muted py-3">Belum ada resep masuk.</td></tr>
+                            <tr><td colspan="7" class="text-center text-muted py-4">Belum ada resep masuk.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -66,8 +69,8 @@
             <div class="modal-content">
                 <form id="formUpdateStatus" method="POST" class="ajax-form">
                     @csrf
-                    <div class="modal-header align-items-center">
-                        <h5 class="modal-title"><i class="fas fa-edit text-success me-2"></i>Update Status Resep</h5>
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-edit me-2" style="color:var(--medical-green);"></i>Update Status Resep</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">

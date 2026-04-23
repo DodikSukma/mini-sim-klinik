@@ -3,103 +3,107 @@
 @section('title', 'Dashboard Admin')
 
 @section('content')
-    <div class="d-flex align-items-center mb-4">
-        <div class="bg-success text-white rounded-circle d-flex justify-content-center align-items-center me-3 shadow-sm" style="width: 50px; height: 50px;">
-            <i class="fas fa-gauge fa-lg"></i>
-        </div>
+    <div class="page-header">
+        <div class="page-icon"><i class="fas fa-gauge"></i></div>
         <div>
-            <h3 class="mb-0 fw-bold" style="color: var(--medical-dark-green);">Dashboard Admin</h3>
-            <p class="text-muted mb-0">Ringkasan sistem dan statistik harian klinik</p>
+            <h3>Dashboard Admin</h3>
+            <p>Ringkasan sistem dan statistik harian klinik</p>
         </div>
     </div>
 
     <div class="row g-4 mb-4">
-        <div class="col-md-3">
-            <div class="card card-medical h-100">
-                <div class="card-body d-flex flex-column justify-content-center align-items-center p-4">
-                    <div class="bg-success bg-opacity-10 text-success rounded-circle d-flex justify-content-center align-items-center mb-3" style="width: 60px; height: 60px;">
-                        <i class="fas fa-user-injured fa-2x"></i>
+        <div class="col-md-3 col-6">
+            <div class="stat-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="stat-icon" style="background:rgba(16,185,129,0.1);color:var(--medical-green);"><i class="fas fa-user-injured"></i></div>
+                    <div>
+                        <div class="stat-value">{{ $stats['total_pasien'] }}</div>
+                        <div class="stat-label mt-1">Total Pasien</div>
                     </div>
-                    <h3 class="fw-bold text-dark mb-1">{{ $stats['total_pasien'] }}</h3>
-                    <span class="text-muted fw-bold text-uppercase" style="font-size: 0.8rem; letter-spacing: 0.5px;">Total Pasien</span>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card card-medical h-100">
-                <div class="card-body d-flex flex-column justify-content-center align-items-center p-4">
-                    <div class="bg-success bg-opacity-10 text-success rounded-circle d-flex justify-content-center align-items-center mb-3" style="width: 60px; height: 60px;">
-                        <i class="fas fa-user-md fa-2x"></i>
+        <div class="col-md-3 col-6">
+            <div class="stat-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="stat-icon" style="background:rgba(59,130,246,0.1);color:#3b82f6;"><i class="fas fa-user-md"></i></div>
+                    <div>
+                        <div class="stat-value">{{ $stats['total_dokter'] }}</div>
+                        <div class="stat-label mt-1">Total Dokter</div>
                     </div>
-                    <h3 class="fw-bold text-dark mb-1">{{ $stats['total_dokter'] }}</h3>
-                    <span class="text-muted fw-bold text-uppercase" style="font-size: 0.8rem; letter-spacing: 0.5px;">Total Dokter</span>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card card-medical h-100">
-                <div class="card-body d-flex flex-column justify-content-center align-items-center p-4">
-                    <div class="bg-success bg-opacity-10 text-success rounded-circle d-flex justify-content-center align-items-center mb-3" style="width: 60px; height: 60px;">
-                        <i class="fas fa-user-nurse fa-2x"></i>
+        <div class="col-md-3 col-6">
+            <div class="stat-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="stat-icon" style="background:rgba(139,92,246,0.1);color:#8b5cf6;"><i class="fas fa-user-nurse"></i></div>
+                    <div>
+                        <div class="stat-value">{{ $stats['total_apoteker'] }}</div>
+                        <div class="stat-label mt-1">Total Apoteker</div>
                     </div>
-                    <h3 class="fw-bold text-dark mb-1">{{ $stats['total_apoteker'] }}</h3>
-                    <span class="text-muted fw-bold text-uppercase" style="font-size: 0.8rem; letter-spacing: 0.5px;">Total Apoteker</span>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card card-medical h-100">
-                <div class="card-body d-flex flex-column justify-content-center align-items-center p-4">
-                    <div class="bg-success bg-opacity-10 text-success rounded-circle d-flex justify-content-center align-items-center mb-3" style="width: 60px; height: 60px;">
-                        <i class="fas fa-pills fa-2x"></i>
+        <div class="col-md-3 col-6">
+            <div class="stat-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-pills"></i></div>
+                    <div>
+                        <div class="stat-value">{{ $stats['total_obat'] }}</div>
+                        <div class="stat-label mt-1">Jenis Obat</div>
                     </div>
-                    <h3 class="fw-bold text-dark mb-1">{{ $stats['total_obat'] }}</h3>
-                    <span class="text-muted fw-bold text-uppercase" style="font-size: 0.8rem; letter-spacing: 0.5px;">Jenis Obat</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card card-medical h-100">
-                <div class="card-body d-flex flex-column justify-content-center align-items-center p-4">
-                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex justify-content-center align-items-center mb-3" style="width: 60px; height: 60px;">
-                        <i class="fas fa-calendar-day fa-2x"></i>
-                    </div>
-                    <h3 class="fw-bold text-dark mb-1">{{ $stats['kunjungan_hari'] }}</h3>
-                    <span class="text-muted fw-bold text-uppercase" style="font-size: 0.8rem; letter-spacing: 0.5px;">Kunjungan Hari Ini</span>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card card-medical h-100">
-                <div class="card-body d-flex flex-column justify-content-center align-items-center p-4">
-                    <div class="bg-warning bg-opacity-10 text-warning rounded-circle d-flex justify-content-center align-items-center mb-3" style="width: 60px; height: 60px;">
-                        <i class="fas fa-prescription-bottle fa-2x"></i>
-                    </div>
-                    <h3 class="fw-bold text-dark mb-1">{{ $stats['resep_open'] }}</h3>
-                    <span class="text-muted fw-bold text-uppercase" style="font-size: 0.8rem; letter-spacing: 0.5px;">Resep Aktif</span>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card card-medical h-100">
-                <div class="card-body d-flex flex-column justify-content-center align-items-center p-4">
-                    <div class="bg-danger bg-opacity-10 text-danger rounded-circle d-flex justify-content-center align-items-center mb-3" style="width: 60px; height: 60px;">
-                        <i class="fas fa-triangle-exclamation fa-2x"></i>
-                    </div>
-                    <h3 class="fw-bold text-dark mb-1">{{ $stats['stok_rendah'] }}</h3>
-                    <span class="text-muted fw-bold text-uppercase" style="font-size: 0.8rem; letter-spacing: 0.5px;">Obat Stok Rendah</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="alert alert-info border-0 shadow-sm d-flex align-items-center mt-4 p-4" style="border-radius: 16px; background-color: #e0f2fe;">
-        <div class="bg-info text-white rounded-circle d-flex justify-content-center align-items-center me-3 shadow-sm" style="width: 40px; height: 40px; flex-shrink: 0;">
-            <i class="fas fa-info-circle fa-lg"></i>
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="stat-icon" style="background:rgba(6,182,212,0.1);color:#06b6d4;"><i class="fas fa-calendar-day"></i></div>
+                    <div>
+                        <div class="stat-value">{{ $stats['kunjungan_hari'] }}</div>
+                        <div class="stat-label mt-1">Kunjungan Hari Ini</div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="text-dark">
-            Sebagai admin, Anda dapat mengelola user &amp; melihat laporan. Detail rekam medis <strong>tidak dapat diakses</strong> demi menjaga kerahasiaan pasien.
+        <div class="col-md-4">
+            <div class="stat-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fas fa-prescription-bottle"></i></div>
+                    <div>
+                        <div class="stat-value">{{ $stats['resep_open'] }}</div>
+                        <div class="stat-label mt-1">Resep Aktif</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card p-4 h-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="stat-icon" style="background:rgba(239,68,68,0.1);color:#ef4444;"><i class="fas fa-triangle-exclamation"></i></div>
+                    <div>
+                        <div class="stat-value">{{ $stats['stok_rendah'] }}</div>
+                        <div class="stat-label mt-1">Obat Stok Rendah</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card card-medical">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-3 p-3" style="background:rgba(6,182,212,0.06);border-radius:var(--radius-sm);border:1px solid rgba(6,182,212,0.15);">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:40px;height:40px;background:#06b6d4;color:#fff;">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <div style="color:#155e75;">
+                    Sebagai admin, Anda dapat mengelola user &amp; melihat laporan. Detail rekam medis <strong>tidak dapat diakses</strong> demi menjaga kerahasiaan pasien.
+                </div>
+            </div>
         </div>
     </div>
 @endsection
