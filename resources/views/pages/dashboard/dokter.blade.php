@@ -99,9 +99,12 @@
                     </tbody>
                 </table>
             </div>
-            <div class="mt-3">
-                <a href="{{ route('dokter.rekam-medis.index') }}" class="btn btn-medical">
-                    <i class="fas fa-notes-medical me-1"></i>Lihat Semua EMR
+            <div class="mt-3 d-flex gap-2 flex-wrap">
+                <a href="{{ route('dokter.pasien.index') }}" class="btn btn-medical">
+                    <i class="fas fa-users me-1"></i>Daftar Pasien (EMR)
+                </a>
+                <a href="{{ route('dokter.rekam-medis.index') }}" class="btn btn-outline-success">
+                    <i class="fas fa-notes-medical me-1"></i>Rekam Medis Lama
                 </a>
             </div>
         </div>

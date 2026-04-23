@@ -3,7 +3,9 @@
 @section('title', 'Input Resep Obat')
 
 @section('content')
-    <h3 class="page-title"><i class="fas fa-prescription me-2"></i>Input Resep Obat</h3>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="page-title"><i class="fas fa-prescription text-success me-2"></i>Input Resep Obat</h3>
+    </div>
 
     <div class="card card-medical">
         <div class="card-header">
@@ -27,7 +29,7 @@
                 </div>
 
                 <div class="text-end mt-4">
-                    <a href="{{ route('dokter.rekam-medis.index') }}" class="btn btn-secondary">Batal</a>
+                    <a href="{{ route('dokter.rekam-medis.index') }}" class="btn btn-light">Batal</a>
                     <button type="submit" class="btn btn-medical">
                         <i class="fas fa-paper-plane me-1"></i>Kirim ke Apoteker
                     </button>
@@ -62,7 +64,7 @@
                         <input type="text" name="items[${idx}][aturan]" placeholder="Aturan pakai" class="form-control" required>
                     </div>
                     <div class="col-md-1">
-                        <button type="button" class="btn btn-danger btn-remove w-100"><i class="fas fa-times"></i></button>
+                        <button type="button" class="btn btn-light text-danger border-0 btn-remove w-100"><i class="fas fa-times"></i></button>
                     </div>
                 </div>
             `);

@@ -3,8 +3,8 @@
 @section('title', 'Master Data Obat')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3 class="page-title"><i class="fas fa-pills me-2"></i>Master Data Obat</h3>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="page-title"><i class="fas fa-pills text-success me-2"></i>Master Data Obat</h3>
 
         <button type="button" class="btn btn-medical" data-bs-toggle="modal" data-bs-target="#modalObat">
             <i class="fas fa-plus me-1"></i> Tambah Obat
@@ -17,7 +17,7 @@
         </div>
         <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-hover table-striped data-table align-middle">
+                <table class="table table-hover data-table align-middle border-0">
                     <thead>
                         <tr>
                             <th>#</th>
@@ -48,8 +48,7 @@
                                 </td>
                                 <td class="text-end">Rp {{ number_format($obat->harga, 0, ',', '.') }}</td>
                                 <td>{{ $obat->dosis ?? '-' }}</td>
-                                <td class="text-center">
-                                    <button class="btn btn-sm btn-outline-primary btn-edit-obat"
+                                    <button class="btn btn-sm btn-light text-primary border-0 btn-edit-obat"
                                             data-id="{{ $obat->id }}"
                                             data-nama="{{ $obat->nama_obat }}"
                                             data-jenis="{{ $obat->jenis }}"
@@ -61,7 +60,7 @@
                                         <i class="fas fa-edit"></i>
                                     </button>
 
-                                    <button class="btn btn-sm btn-outline-danger btn-confirm-delete"
+                                    <button class="btn btn-sm btn-light text-danger border-0 btn-confirm-delete"
                                             data-url="{{ route('apoteker.obat.destroy', $obat->id) }}">
                                         <i class="fas fa-trash"></i>
                                     </button>
@@ -89,11 +88,11 @@
                     @csrf
                     <input type="hidden" name="_method" id="formMethod" value="POST">
 
-                    <div class="modal-header bg-success text-white">
+                    <div class="modal-header align-items-center">
                         <h5 class="modal-title" id="modalObatTitle">
-                            <i class="fas fa-pills me-2"></i>Tambah Obat Baru
+                            <i class="fas fa-pills text-success me-2"></i>Tambah Obat Baru
                         </h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
 
                     <div class="modal-body">
@@ -141,7 +140,7 @@
                     </div>
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                             <i class="fas fa-times me-1"></i>Batal
                         </button>
                         <button type="submit" class="btn btn-medical">
@@ -160,7 +159,7 @@
         $('.btn-edit-obat').on('click', function () {
             const d = $(this).data();
 
-            $('#modalObatTitle').html('<i class="fas fa-edit me-2"></i>Edit Data Obat');
+            $('#modalObatTitle').html('<i class="fas fa-edit text-success me-2"></i>Edit Data Obat');
             $('#formMethod').val('PUT');
             $('#formObat').attr('action', '{{ url("apoteker/obat") }}/' + d.id);
 
@@ -177,7 +176,7 @@
         });
 
         $('#modalObat').on('hidden.bs.modal', function () {
-            $('#modalObatTitle').html('<i class="fas fa-pills me-2"></i>Tambah Obat Baru');
+            $('#modalObatTitle').html('<i class="fas fa-pills text-success me-2"></i>Tambah Obat Baru');
             $('#formMethod').val('POST');
             $('#formObat').attr('action', '{{ route("apoteker.obat.store") }}');
             $('#formObat')[0].reset();
