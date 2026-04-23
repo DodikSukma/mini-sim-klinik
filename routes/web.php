@@ -26,6 +26,10 @@ use App\Http\Controllers\Dokter\DashboardController as DokterDashboardController
 use App\Http\Controllers\Dokter\RekamMedisController;
 use App\Http\Controllers\Dokter\ResepController;
 use App\Http\Controllers\Dokter\JadwalController;
+use App\Http\Controllers\Dokter\PasienController as DokterPasienController;
+use App\Http\Controllers\Dokter\DokumenController as DokterDokumenController;
+use App\Http\Controllers\Dokter\CpptController;
+use App\Http\Controllers\Dokter\OrderResepDokterController;
 
 // --- Controllers: Apoteker ---
 use App\Http\Controllers\Apoteker\DashboardController as ApotekerDashboardController;
@@ -97,6 +101,34 @@ Route::middleware(['auth', 'role:dokter'])
 
         // Jadwal praktik
         Route::resource('jadwal', JadwalController::class);
+
+        /*
+        |----------------------------------------------------------------------
+        | PATIENT DASHBOARD (alur baru: dashboard → list pasien → patient view)
+        |----------------------------------------------------------------------
+        | Setelah landing di /dokter/dashboard, dokter klik menu "Pasien"
+        | → tampil list, lalu klik baris pasien → patient dashboard 3 tab.
+        */
+        Route::prefix('pasien')->name('pasien.')->group(function () {
+            Route::get('/',               [DokterPasienController::class, 'index'])->name('index');
+            Route::get('/{pasien}',       [DokterPasienController::class, 'dashboard'])->name('dashboard');
+
+            // ---- Dokumen (modular, dispatcher via slug + config) ----
+            Route::get   ('/{pasien}/dokumen/form',                 [DokterDokumenController::class, 'form'])->name('dokumen.form');
+            Route::post  ('/{pasien}/dokumen/store/{slug}',         [DokterDokumenController::class, 'store'])->name('dokumen.store');
+            Route::get   ('/{pasien}/dokumen/{dokumenPasien}',      [DokterDokumenController::class, 'show'])->name('dokumen.show');
+            Route::put   ('/{pasien}/dokumen/{dokumenPasien}',      [DokterDokumenController::class, 'update'])->name('dokumen.update');
+            Route::delete('/{pasien}/dokumen/{dokumenPasien}',      [DokterDokumenController::class, 'destroy'])->name('dokumen.destroy');
+            Route::get   ('/{pasien}/dokumen/{dokumenPasien}/print',[DokterDokumenController::class, 'print'])->name('dokumen.print');
+
+            // ---- CPPT / SOAP ----
+            Route::post  ('/{pasien}/cppt',        [CpptController::class, 'store'])->name('cppt.store');
+            Route::delete('/{pasien}/cppt/{cppt}', [CpptController::class, 'destroy'])->name('cppt.destroy');
+
+            // ---- Order Resep ----
+            Route::post('/{pasien}/order-resep',      [OrderResepDokterController::class, 'store'])->name('order-resep.store');
+            Route::get ('/{pasien}/order-resep/obat', [OrderResepDokterController::class, 'listObat'])->name('order-resep.obat');
+        });
     });
 
 

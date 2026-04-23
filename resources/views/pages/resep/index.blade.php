@@ -3,12 +3,14 @@
 @section('title', 'Antrian Resep (Apoteker)')
 
 @section('content')
-    <h3 class="page-title"><i class="fas fa-prescription-bottle me-2"></i>Antrian Resep</h3>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="page-title"><i class="fas fa-prescription-bottle text-success me-2"></i>Antrian Resep</h3>
+    </div>
 
     <div class="card card-medical">
         <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-hover data-table align-middle">
+                <table class="table table-hover data-table align-middle border-0">
                     <thead>
                         <tr>
                             <th>#</th><th>Tanggal</th><th>Pasien</th><th>Dokter</th>
@@ -43,7 +45,7 @@
                                     <span class="badge bg-{{ $badge }}">{{ ucfirst($resep->status) }}</span>
                                 </td>
                                 <td class="text-center">
-                                    <button class="btn btn-sm btn-outline-primary btn-update-status"
+                                    <button class="btn btn-sm btn-light text-primary border-0 btn-update-status"
                                             data-id="{{ $resep->id }}"
                                             data-status="{{ $resep->status }}">
                                         <i class="fas fa-edit"></i> Update
@@ -64,9 +66,9 @@
             <div class="modal-content">
                 <form id="formUpdateStatus" method="POST" class="ajax-form">
                     @csrf
-                    <div class="modal-header bg-primary text-white">
-                        <h5 class="modal-title"><i class="fas fa-edit me-2"></i>Update Status Resep</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    <div class="modal-header align-items-center">
+                        <h5 class="modal-title"><i class="fas fa-edit text-success me-2"></i>Update Status Resep</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
@@ -85,7 +87,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
                         <button type="submit" class="btn btn-medical">Simpan</button>
                     </div>
                 </form>

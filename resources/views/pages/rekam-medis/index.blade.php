@@ -3,8 +3,8 @@
 @section('title', 'Mini EMR - Rekam Medis')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3 class="page-title"><i class="fas fa-notes-medical me-2"></i>Mini EMR - Rekam Medis</h3>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="page-title"><i class="fas fa-notes-medical text-success me-2"></i>Mini EMR - Rekam Medis</h3>
 
         <button type="button" class="btn btn-medical" data-bs-toggle="modal" data-bs-target="#modalEmr">
             <i class="fas fa-plus me-1"></i> Input EMR Baru
@@ -17,7 +17,7 @@
         </div>
         <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-hover table-striped data-table align-middle">
+                <table class="table table-hover data-table align-middle border-0">
                     <thead>
                         <tr>
                             <th style="width: 50px;">#</th>
@@ -43,14 +43,14 @@
                                 <td>{{ \Illuminate\Support\Str::limit($rm->tindakan, 40) }}</td>
                                 <td class="text-center">
                                     <a href="{{ route('dokter.rekam-medis.print', $rm->id) }}" target="_blank"
-                                       class="btn btn-sm btn-outline-success" title="Cetak Form PDF">
+                                       class="btn btn-sm btn-light text-success border-0" title="Cetak Form PDF">
                                         <i class="fas fa-print"></i>
                                     </a>
-                                    <button class="btn btn-sm btn-outline-primary btn-view-emr"
+                                    <button class="btn btn-sm btn-light text-primary border-0 btn-view-emr"
                                             data-id="{{ $rm->id }}" title="Lihat / Edit">
                                         <i class="fas fa-eye"></i>
                                     </button>
-                                    <button class="btn btn-sm btn-outline-danger btn-confirm-delete"
+                                    <button class="btn btn-sm btn-light text-danger border-0 btn-confirm-delete"
                                             data-url="{{ route('dokter.rekam-medis.destroy', $rm->id) }}"
                                             title="Hapus EMR">
                                         <i class="fas fa-trash"></i>
@@ -79,11 +79,11 @@
                     @csrf
                     @method('PUT')
 
-                    <div class="modal-header bg-primary text-white">
+                    <div class="modal-header align-items-center">
                         <h5 class="modal-title">
-                            <i class="fas fa-eye me-2"></i>Detail / Edit Rekam Medis
+                            <i class="fas fa-eye text-primary me-2"></i>Detail / Edit Rekam Medis
                         </h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
 
                     <div class="modal-body">
@@ -158,7 +158,7 @@
                     </div>
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                             <i class="fas fa-times me-1"></i>Tutup
                         </button>
                         <button type="submit" class="btn btn-medical">
@@ -177,9 +177,9 @@
                 <form id="formEmr" action="{{ route('dokter.rekam-medis.store') }}" method="POST" class="ajax-form">
                     @csrf
 
-                    <div class="modal-header bg-success text-white">
-                        <h5 class="modal-title"><i class="fas fa-notes-medical me-2"></i>Input Rekam Medis Baru</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    <div class="modal-header align-items-center">
+                        <h5 class="modal-title"><i class="fas fa-notes-medical text-success me-2"></i>Input Rekam Medis Baru</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
 
                     <div class="modal-body">
@@ -233,7 +233,7 @@
                     </div>
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                             <i class="fas fa-times me-1"></i>Batal
                         </button>
                         <button type="submit" class="btn btn-medical">

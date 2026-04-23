@@ -116,10 +116,10 @@
         .card-medical .card-header {
             background: transparent;
             color: var(--medical-dark-green);
-            border-bottom: 2px solid var(--medical-light-green);
+            border-bottom: 1px solid #f3f4f6;
             font-weight: 700;
-            font-size: 1.25rem;
-            padding: 20px 24px;
+            font-size: 1.15rem;
+            padding: 20px 24px 10px 24px;
         }
         .card-medical .card-body {
             padding: 2.5rem;
@@ -146,13 +146,17 @@
         /* Table */
         .page-title {
             color: var(--medical-dark-green); font-weight: 700;
-            border-left: 5px solid var(--medical-green); padding-left: 12px; margin-bottom: 24px;
+            margin-bottom: 0; font-size: 1.5rem;
         }
         .table thead th { 
-            background-color: var(--medical-green); 
-            color: white; 
-            border: none; 
+            background-color: transparent; 
+            color: #6b7280; 
+            border-bottom: 2px solid #e5e7eb; 
             padding: 12px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
         }
         
         /* Layout */
@@ -169,6 +173,27 @@
             border-radius: 10px;
             border: none;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        /* Modal Minimalist */
+        .modal-content {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .modal-header {
+            background-color: transparent !important;
+            border-bottom: 1px solid #f3f4f6 !important;
+            padding: 20px 24px;
+        }
+        .modal-header .modal-title {
+            color: var(--medical-dark-green);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        .modal-footer {
+            border-top: 1px solid #f3f4f6;
+            padding: 16px 24px;
         }
     </style>
 
@@ -204,6 +229,7 @@
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.laporan.kunjungan') }}"><i class="fas fa-chart-line me-1"></i> Laporan</a></li>
                         @elseif(auth()->user()->role === 'dokter')
                             <li class="nav-item"><a class="nav-link" href="{{ route('dokter.dashboard') }}"><i class="fas fa-gauge me-1"></i> Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ route('dokter.pasien.index') }}"><i class="fas fa-users me-1"></i> Daftar Pasien</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('dokter.rekam-medis.index') }}"><i class="fas fa-notes-medical me-1"></i> Rekam Medis</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('dokter.jadwal.index') }}"><i class="fas fa-calendar-check me-1"></i> Jadwal</a></li>
                         @elseif(auth()->user()->role === 'apoteker')

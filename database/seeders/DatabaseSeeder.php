@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\JadwalDokter;
+use App\Models\Mdokumen;
 use App\Models\Obat;
 use App\Models\Pasien;
 use App\Models\User;
@@ -99,6 +100,26 @@ class DatabaseSeeder extends Seeder
                 'jam_selesai' => '12:00',
                 'kuota'       => 10,
                 'aktif'       => true,
+            ]);
+        }
+
+        // ============================================
+        // 4) Master Dokumen (jenis form EMR)
+        // ============================================
+        // Slug harus sinkron dengan config/dokumen-forms.php
+        $dokumens = [
+            ['surat_keterangan_sakit', 'FORMULIR SURAT KETERANGAN SAKIT', 'fa-file-medical-alt', 1],
+            // Contoh untuk nambah form baru di masa depan — tinggal uncomment + buat MVC:
+            // ['surat_keterangan_sehat', 'FORMULIR SURAT KETERANGAN SEHAT', 'fa-heart-pulse',    2],
+            // ['surat_rujukan',          'FORMULIR SURAT RUJUKAN',          'fa-share-from-square', 3],
+        ];
+        foreach ($dokumens as [$slug, $nama, $icon, $urutan]) {
+            Mdokumen::create([
+                'slug'    => $slug,
+                'nama'    => $nama,
+                'icon'    => $icon,
+                'aktif'   => true,
+                'urutan'  => $urutan,
             ]);
         }
 

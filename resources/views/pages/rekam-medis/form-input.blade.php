@@ -3,7 +3,9 @@
 @section('title', 'Form Input Rekam Medis')
 
 @section('content')
-    <h3 class="page-title"><i class="fas fa-notes-medical me-2"></i>Form Input Rekam Medis</h3>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="page-title"><i class="fas fa-notes-medical text-success me-2"></i>Form Input Rekam Medis</h3>
+    </div>
 
     <div class="card card-medical">
         <div class="card-header">
@@ -47,7 +49,7 @@
                 </div>
 
                 <div class="mt-4 text-end">
-                    <a href="{{ route('dokter.rekam-medis.index') }}" class="btn btn-secondary">
+                    <a href="{{ route('dokter.rekam-medis.index') }}" class="btn btn-light">
                         <i class="fas fa-arrow-left me-1"></i>Kembali
                     </a>
                     <button type="submit" class="btn btn-medical">

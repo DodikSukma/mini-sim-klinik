@@ -3,8 +3,8 @@
 @section('title', 'Manajemen User')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3 class="page-title"><i class="fas fa-users me-2"></i>Manajemen User</h3>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="page-title"><i class="fas fa-users text-success me-2"></i>Manajemen User</h3>
         <button type="button" class="btn btn-medical" data-bs-toggle="modal" data-bs-target="#modalUser">
             <i class="fas fa-plus me-1"></i>Tambah User
         </button>
@@ -13,7 +13,7 @@
     <div class="card card-medical">
         <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-hover data-table align-middle">
+                <table class="table table-hover data-table align-middle border-0">
                     <thead>
                         <tr>
                             <th>#</th><th>Nama</th><th>Email</th><th>Role</th><th class="text-center">Aksi</th>
@@ -35,7 +35,7 @@
                                     <span class="badge bg-{{ $badge }}">{{ ucfirst($u->role) }}</span>
                                 </td>
                                 <td class="text-center">
-                                    <button class="btn btn-sm btn-outline-primary btn-edit-user"
+                                    <button class="btn btn-sm btn-light text-primary border-0 btn-edit-user"
                                             data-id="{{ $u->id }}"
                                             data-name="{{ $u->name }}"
                                             data-email="{{ $u->email }}"
@@ -43,7 +43,7 @@
                                         <i class="fas fa-edit"></i>
                                     </button>
                                     @if($u->id !== auth()->id())
-                                        <button class="btn btn-sm btn-outline-danger btn-confirm-delete"
+                                        <button class="btn btn-sm btn-light text-danger border-0 btn-confirm-delete"
                                                 data-url="{{ route('admin.users.destroy', $u->id) }}">
                                             <i class="fas fa-trash"></i>
                                         </button>
@@ -66,9 +66,9 @@
                     @csrf
                     <input type="hidden" name="_method" id="userMethod" value="POST">
 
-                    <div class="modal-header bg-success text-white">
-                        <h5 class="modal-title" id="userTitle"><i class="fas fa-user-plus me-2"></i>Tambah User</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    <div class="modal-header align-items-center">
+                        <h5 class="modal-title" id="userTitle"><i class="fas fa-user-plus text-success me-2"></i>Tambah User</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
@@ -94,7 +94,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
                         <button type="submit" class="btn btn-medical">Simpan</button>
                     </div>
                 </form>
@@ -107,7 +107,7 @@
 <script>
     $(document).on('click', '.btn-edit-user', function () {
         const d = $(this).data();
-        $('#userTitle').html('<i class="fas fa-edit me-2"></i>Edit User');
+        $('#userTitle').html('<i class="fas fa-edit text-success me-2"></i>Edit User');
         $('#userMethod').val('PUT');
         $('#formUser').attr('action', '{{ url("admin/users") }}/' + d.id);
         $('#uName').val(d.name);
@@ -118,7 +118,7 @@
     });
 
     $('#modalUser').on('hidden.bs.modal', function () {
-        $('#userTitle').html('<i class="fas fa-user-plus me-2"></i>Tambah User');
+        $('#userTitle').html('<i class="fas fa-user-plus text-success me-2"></i>Tambah User');
         $('#userMethod').val('POST');
         $('#formUser').attr('action', '{{ route("admin.users.store") }}');
         $('#formUser')[0].reset();
