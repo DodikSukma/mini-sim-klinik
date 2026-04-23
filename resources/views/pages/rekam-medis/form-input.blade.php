@@ -3,8 +3,11 @@
 @section('title', 'Form Input Rekam Medis')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="page-title"><i class="fas fa-notes-medical text-success me-2"></i>Form Input Rekam Medis</h3>
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--medical-green),var(--medical-dark-green));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;">
+            <i class="fas fa-notes-medical"></i>
+        </div>
+        <h3 class="page-title">Form Input Rekam Medis</h3>
     </div>
 
     <div class="card card-medical">
@@ -14,7 +17,6 @@
         <div class="card-body">
             <form action="{{ route('dokter.rekam-medis.store') }}" method="POST" class="ajax-form">
                 @csrf
-
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label fw-bold">Pasien <span class="text-danger">*</span></label>
@@ -29,7 +31,6 @@
                         <label class="form-label fw-bold">Tanggal <span class="text-danger">*</span></label>
                         <input type="date" name="tanggal" class="form-control" value="{{ date('Y-m-d') }}" required>
                     </div>
-
                     <div class="col-12">
                         <label class="form-label fw-bold">Keluhan <span class="text-danger">*</span></label>
                         <textarea name="keluhan" rows="3" class="form-control" required></textarea>
@@ -47,9 +48,8 @@
                         <textarea name="resep" rows="3" class="form-control"></textarea>
                     </div>
                 </div>
-
                 <div class="mt-4 text-end">
-                    <a href="{{ route('dokter.rekam-medis.index') }}" class="btn btn-light">
+                    <a href="{{ route('dokter.rekam-medis.index') }}" class="btn btn-light border">
                         <i class="fas fa-arrow-left me-1"></i>Kembali
                     </a>
                     <button type="submit" class="btn btn-medical">

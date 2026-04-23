@@ -4,41 +4,60 @@
 
 @push('styles')
 <style>
-    /* Styling mirip screenshot referensi: tabel registrasi pasien */
     .filter-bar {
-        background: #fff;
+        background: rgba(255,255,255,0.85);
+        backdrop-filter: blur(10px);
         padding: 16px 20px;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(16,185,129,0.08);
+        box-shadow: var(--shadow-sm);
         margin-bottom: 20px;
     }
     .btn-emr {
         font-weight: 600;
-        color: var(--medical-dark-green);
-        border: 1px solid var(--medical-light-green);
+        color: #fff;
+        border: none;
         padding: 6px 18px;
-        border-radius: 6px;
-        background: var(--medical-light-green);
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--medical-green), var(--medical-dark-green));
         transition: all .2s ease;
+        font-size: 0.85rem;
+        box-shadow: 0 2px 8px rgba(16,185,129,0.2);
+        text-decoration: none;
     }
     .btn-emr:hover {
-        background: var(--medical-green);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px rgba(16,185,129,0.3);
         color: #fff;
     }
-    .badge-kamar {
-        background: #6b7280;
-        color: #fff;
-        padding: 4px 10px;
-        border-radius: 6px;
-        font-weight: 600;
+    .status-belum {
+        background: rgba(239,68,68,0.1);
+        color: #dc2626;
+        border: 1px solid rgba(239,68,68,0.2);
+        padding: 4px 12px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 700;
     }
-    .status-belum { background: #ef4444; color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; }
-    .status-sudah { background: #06b6d4; color: #fff; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .status-sudah {
+        background: rgba(6,182,212,0.1);
+        color: #0e7490;
+        border: 1px solid rgba(6,182,212,0.2);
+        padding: 4px 12px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
 </style>
 @endpush
 
 @section('content')
-    <h3 class="page-title"><i class="fas fa-users me-2"></i>Daftar Pasien</h3>
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--medical-green),var(--medical-dark-green));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;">
+            <i class="fas fa-users"></i>
+        </div>
+        <h3 class="page-title">Daftar Pasien</h3>
+    </div>
 
     {{-- Filter bar --}}
     <div class="filter-bar">
@@ -87,7 +106,7 @@
                                     </a>
                                 </td>
                                 <td>
-                                    <code class="text-primary">{{ str_pad($p->id, 6, '0', STR_PAD_LEFT) }}</code>
+                                    <code style="color:var(--medical-dark-green);font-weight:600;">{{ str_pad($p->id, 6, '0', STR_PAD_LEFT) }}</code>
                                 </td>
                                 <td><strong>{{ strtoupper($p->nama) }}</strong></td>
                                 <td>

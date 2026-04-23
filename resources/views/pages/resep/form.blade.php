@@ -3,8 +3,11 @@
 @section('title', 'Input Resep Obat')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="page-title"><i class="fas fa-prescription text-success me-2"></i>Input Resep Obat</h3>
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--medical-green),var(--medical-dark-green));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;">
+            <i class="fas fa-prescription"></i>
+        </div>
+        <h3 class="page-title">Input Resep Obat</h3>
     </div>
 
     <div class="card card-medical">
@@ -29,7 +32,7 @@
                 </div>
 
                 <div class="text-end mt-4">
-                    <a href="{{ route('dokter.rekam-medis.index') }}" class="btn btn-light">Batal</a>
+                    <a href="{{ route('dokter.rekam-medis.index') }}" class="btn btn-light border">Batal</a>
                     <button type="submit" class="btn btn-medical">
                         <i class="fas fa-paper-plane me-1"></i>Kirim ke Apoteker
                     </button>
@@ -53,7 +56,7 @@
 
         $('#btnAddItem').on('click', function () {
             $('#resepItemsContainer').append(`
-                <div class="row g-2 mb-2 resep-row">
+                <div class="row g-2 mb-2 resep-row p-2 rounded-3" style="background:rgba(16,185,129,0.03);border:1px solid rgba(16,185,129,0.1);">
                     <div class="col-md-5">
                         <select name="items[${idx}][obat_id]" class="form-select" required>${obatOpts}</select>
                     </div>
@@ -64,7 +67,7 @@
                         <input type="text" name="items[${idx}][aturan]" placeholder="Aturan pakai" class="form-control" required>
                     </div>
                     <div class="col-md-1">
-                        <button type="button" class="btn btn-light text-danger border-0 btn-remove w-100"><i class="fas fa-times"></i></button>
+                        <button type="button" class="btn-action btn-action-delete btn-remove w-100" style="height:100%;"><i class="fas fa-times"></i></button>
                     </div>
                 </div>
             `);

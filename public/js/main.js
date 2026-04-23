@@ -68,6 +68,19 @@ $(document).ready(function () {
         });
     }
 
+    // =========================================================================
+    // HELPER: Bersihkan semua modal backdrop yang menumpuk (orphan backdrops)
+    // =========================================================================
+    function cleanupModalBackdrops() {
+        // Hapus semua backdrop yang tersisa
+        $('.modal-backdrop').remove();
+        // Reset body state
+        $('body').removeClass('modal-open').css({
+            overflow: '',
+            paddingRight: ''
+        });
+    }
+
     // 3) AJAX Form Global Interceptor
     $(document).on('submit', 'form.ajax-form', function (e) {
         e.preventDefault();
@@ -98,6 +111,17 @@ $(document).ready(function () {
                 $submit.prop('disabled', false);
 
                 if (response.status === 'success') {
+                    // Tutup SEMUA modal yang sedang terbuka sebelum navigate
+                    $('.modal.show').each(function () {
+                        const instance = bootstrap.Modal.getInstance(this);
+                        if (instance) {
+                            instance.hide();
+                        }
+                    });
+
+                    // Bersihkan backdrop yang menumpuk
+                    cleanupModalBackdrops();
+
                     Swal.fire({
                         icon: 'success',
                         title: 'Berhasil!',
@@ -105,10 +129,6 @@ $(document).ready(function () {
                         timer: 1800,
                         showConfirmButton: false
                     }).then(() => {
-                        const $modal = $form.closest('.modal');
-                        if ($modal.length) {
-                            bootstrap.Modal.getInstance($modal[0]).hide();
-                        }
                         $form[0].reset();
 
                         if (response.redirect) {
@@ -187,4 +207,12 @@ $(document).ready(function () {
 
     // 5) Auto-dismiss flash alerts
     setTimeout(function () { $('.alert-dismissible').fadeOut('slow'); }, 4000);
+
+    // 6) Cleanup: saat modal tersembunyi, pastikan backdrop tidak orphan
+    $(document).on('hidden.bs.modal', '.modal', function () {
+        // Kalau tidak ada modal lain yang terbuka, bersihkan backdrop
+        if ($('.modal.show').length === 0) {
+            cleanupModalBackdrops();
+        }
+    });
 });

@@ -3,8 +3,13 @@
 @section('title', 'Jadwal Praktik Dokter')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3 class="page-title"><i class="fas fa-calendar-check me-2"></i>Jadwal Praktik Saya</h3>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <div class="page-icon" style="width:44px;height:44px;background:linear-gradient(135deg,var(--medical-green),var(--medical-dark-green));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <h3 class="page-title">Jadwal Praktik Saya</h3>
+        </div>
         <button type="button" class="btn btn-medical" data-bs-toggle="modal" data-bs-target="#modalJadwal">
             <i class="fas fa-plus me-1"></i> Tambah Jadwal
         </button>
@@ -31,20 +36,20 @@
                                 <td class="text-center">{{ $j->kuota }}</td>
                                 <td class="text-center">
                                     @if($j->aktif)
-                                        <span class="badge bg-success">Aktif</span>
+                                        <span class="badge" style="background:rgba(16,185,129,0.1);color:#047857;border:1px solid rgba(16,185,129,0.2);">Aktif</span>
                                     @else
-                                        <span class="badge bg-secondary">Non-aktif</span>
+                                        <span class="badge" style="background:rgba(107,114,128,0.1);color:#4b5563;border:1px solid rgba(107,114,128,0.2);">Non-aktif</span>
                                     @endif
                                 </td>
                                 <td class="text-center">
-                                    <button class="btn btn-sm btn-outline-danger btn-confirm-delete"
+                                    <button class="btn-action btn-action-delete btn-confirm-delete"
                                             data-url="{{ route('dokter.jadwal.destroy', $j->id) }}">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="7" class="text-center text-muted py-3">Belum ada jadwal praktik.</td></tr>
+                            <tr><td colspan="7" class="text-center text-muted py-4">Belum ada jadwal praktik.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -57,9 +62,9 @@
             <div class="modal-content">
                 <form action="{{ route('dokter.jadwal.store') }}" method="POST" class="ajax-form">
                     @csrf
-                    <div class="modal-header bg-success text-white">
-                        <h5 class="modal-title"><i class="fas fa-plus me-2"></i>Tambah Jadwal</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-plus me-2" style="color:var(--medical-green);"></i>Tambah Jadwal</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
@@ -85,12 +90,12 @@
                             <input type="number" name="kuota" min="1" max="100" value="10" class="form-control" required>
                         </div>
                         <div class="form-check mt-3">
-                            <input type="checkbox" name="aktif" value="1" checked class="form-check-input" id="aktif">
+                            <input type="checkbox" name="aktif" value="1" checked class="form-check-input" id="aktif" style="border-color:var(--medical-green);">
                             <label class="form-check-label" for="aktif">Jadwal aktif</label>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
                         <button type="submit" class="btn btn-medical">Simpan</button>
                     </div>
                 </form>
