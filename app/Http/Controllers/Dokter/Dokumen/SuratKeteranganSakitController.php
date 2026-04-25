@@ -110,7 +110,7 @@ class SuratKeteranganSakitController extends Controller
             'sks'    => $sks,
             'pasien' => $pasien,
         ])->setPaper('A4', 'portrait');
-
-        return $pdf->stream("surat-sakit-{$sks->no_surat}.pdf");
+        $noSuratConvert = str_replace('/','_','$sks->no_surat');
+        return $pdf->stream("surat-sakit-{$noSuratConvert}.pdf");
     }
 }

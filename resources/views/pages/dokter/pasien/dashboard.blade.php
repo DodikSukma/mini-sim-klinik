@@ -138,7 +138,7 @@
         </div>
     </div>
 </div>
-
+@push('modals')
 {{-- MODAL: Pilih Formulir --}}
 <div class="modal fade" id="modalPilihForm" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -224,6 +224,7 @@
         </div>
     </div>
 </div>
+@endpush
 @endsection
 
 @push('scripts')

@@ -53,25 +53,25 @@
             <div class="col-md-6">
                 <label class="form-label fw-bold">Tanggal Mulai Istirahat <span class="text-danger">*</span></label>
                 <input type="date" name="tanggal_mulai" class="form-control"
-                       value="{{ $record?->tanggal_mulai?->format('Y-m-d') ?? now()->toDateString() }}" required>
+                       value="{{ $record?->tanggal_mulai?->format('Y-m-d') ?? now()->toDateString() }}" required {{$isView ? 'disabled' : '' }}>
             </div>
             <div class="col-md-6">
                 <label class="form-label fw-bold">Tanggal Selesai <span class="text-danger">*</span></label>
                 <input type="date" name="tanggal_selesai" class="form-control"
-                       value="{{ $record?->tanggal_selesai?->format('Y-m-d') ?? now()->addDays(2)->toDateString() }}" required>
+                       value="{{ $record?->tanggal_selesai?->format('Y-m-d') ?? now()->addDays(2)->toDateString() }}" required {{$isView ? 'disabled' : '' }}>
             </div>
         </div>
 
         <div class="mt-3">
             <label class="form-label fw-bold">Diagnosa <span class="text-danger">*</span></label>
             <textarea name="diagnosa" class="form-control" rows="3" required
-                      placeholder="Contoh: ISPA akut dengan demam dan batuk produktif">{{ $record?->diagnosa ?? '' }}</textarea>
+                      placeholder="Contoh: ISPA akut dengan demam dan batuk produktif" {{$isView ? 'disabled' : '' }}>{{ $record?->diagnosa ?? '' }}</textarea>
         </div>
 
         <div class="mt-3">
             <label class="form-label fw-bold">Keterangan Tambahan</label>
             <textarea name="keterangan" class="form-control" rows="2"
-                      placeholder="Catatan tambahan (opsional)">{{ $record?->keterangan ?? '' }}</textarea>
+                      placeholder="Catatan tambahan (opsional)" {{$isView ? 'disabled' : '' }}>{{ $record?->keterangan ?? '' }}</textarea>
         </div>
 
         <div class="alert alert-light border mt-3 small">
@@ -82,9 +82,12 @@
     </div>
 
     <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{$isView ? 'Tutup' : 'Batal' }}</button>
+        @if(!$isView)
         <button type="submit" class="btn btn-medical">
             <i class="fas fa-save me-1"></i>{{ $isEdit ? 'Update' : 'Simpan' }}
         </button>
+        @endif
     </div>
+
 </form>

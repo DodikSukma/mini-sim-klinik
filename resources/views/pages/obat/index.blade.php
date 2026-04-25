@@ -73,7 +73,7 @@
             </div>
         </div>
     </div>
-
+    @push('modals')
     {{-- Modal Form Obat (Tambah / Edit) --}}
     <div class="modal fade" id="modalObat" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg">
@@ -139,6 +139,7 @@
             </div>
         </div>
     </div>
+    @endpush
 @endsection
 
 @push('scripts')

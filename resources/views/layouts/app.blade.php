@@ -554,7 +554,7 @@
             @yield('content')
         </div>
     </main>
-
+    @stack('modals')
     <footer class="footer-medical">
         <div class="container">
             <small class="text-muted text-center d-block">

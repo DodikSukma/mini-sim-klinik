@@ -73,7 +73,7 @@
             </div>
         </div>
     </div>
-
+@push('modals')
     {{-- Modal View / Edit EMR --}}
     <div class="modal fade" id="modalViewEmr" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-xl">
@@ -236,6 +236,7 @@
             </div>
         </div>
     </div>
+ @endpush
 @endsection
 
 @push('scripts')
@@ -282,7 +283,9 @@
             $('#resepItemsContainer').empty();
             itemIndex = 0;
         });
-
+         $('#modalEmr').on('show.bs.modal', function () {
+            itemIndex = 0;
+        });
         // =============================================================
         // Handler tombol "Lihat / Edit" — fetch detail EMR via AJAX,
         // lalu populate ke modal #modalViewEmr untuk di-edit oleh dokter.
