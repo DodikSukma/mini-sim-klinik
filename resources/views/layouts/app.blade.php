@@ -590,6 +590,14 @@
                 document.getElementById('global-loader').classList.remove('active');
             }
         });
+
+        $(document).ajaxStart(function () {
+            $('#global-loader').addClass('active');
+        });
+
+        $(document).ajaxStop(function () {
+            $('#global-loader').removeClass('active');
+        });
     </script>
 
     @stack('scripts')
