@@ -147,12 +147,12 @@
 
 @php
     // Helper terbilang sederhana (1-31) — untuk masa istirahat
-    if (!function_exists('terbilang')) {
-        function terbilang($n) {
-            $huruf = ['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh',
-                      'sebelas','dua belas','tiga belas','empat belas','lima belas','enam belas','tujuh belas','delapan belas','sembilan belas','dua puluh',
-                      'dua puluh satu','dua puluh dua','dua puluh tiga','dua puluh empat','dua puluh lima','dua puluh enam','dua puluh tujuh','dua puluh delapan','dua puluh sembilan','tiga puluh','tiga puluh satu'];
-            return $huruf[$n] ?? (string) $n;
-        }
+
+    function terbilang($n) {
+        $huruf = ['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh',
+                    'sebelas','dua belas','tiga belas','empat belas','lima belas','enam belas','tujuh belas','delapan belas','sembilan belas','dua puluh',
+                    'dua puluh satu','dua puluh dua','dua puluh tiga','dua puluh empat','dua puluh lima','dua puluh enam','dua puluh tujuh','dua puluh delapan','dua puluh sembilan','tiga puluh','tiga puluh satu'];
+        return $huruf[$n] ?? (string) $n;
     }
+    
 @endphp

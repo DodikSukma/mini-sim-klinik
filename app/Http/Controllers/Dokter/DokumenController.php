@@ -33,7 +33,7 @@ class DokumenController extends Controller
     {
         $slug = $request->get('slug');
         $mdokumen = Mdokumen::where('slug', $slug)->firstOrFail();
-
+          $isView = $request->get('isView') == 1;
         $config = $mdokumen->getMvcConfig();
         if (!$config) {
             return response()->json([
@@ -53,6 +53,7 @@ class DokumenController extends Controller
             'pasien'   => $pasien,
             'mdokumen' => $mdokumen,
             'record'   => $record,
+            'isView' => $isView
         ]);
     }
 
