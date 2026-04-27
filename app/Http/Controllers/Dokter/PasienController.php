@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Cppt;
 use App\Models\DokumenPasien;
 use App\Models\Mdokumen;
+use App\Models\Msection;
 use App\Models\Obat;
 use App\Models\Pasien;
 use App\Models\RekamMedis;
 use App\Models\Resep;
+use App\Models\Reservasi;
 use Illuminate\Http\Request;
 
 /**
@@ -29,6 +31,10 @@ class PasienController extends Controller
      */
     public function index(Request $request)
     {
+        // Section aktif dari session (di-set lewat select2 di navbar)
+        // Bisa di-override per request via ?section_id=
+        $sectionId = $request->get('section_id', session('dokter_section_id'));
+
         $query = Pasien::query()
             ->with(['user'])
             ->orderByDesc('created_at');
@@ -41,9 +47,29 @@ class PasienController extends Controller
             });
         }
 
-        $pasiens = $query->paginate(50)->withQueryString();
+        // Filter by section: tampilkan pasien yg punya reservasi aktif di poli tsb
+        if ($sectionId) {
+            $query->whereHas('reservasis', function ($q) use ($sectionId) {
+                $q->where('section_id', $sectionId)
+                  ->whereIn('status', ['pending', 'dikonfirmasi']);
+            });
+        }
 
-        return view('pages.dokter.pasien.index', compact('pasiens'));
+        $pasiens     = $query->paginate(50)->withQueryString();
+        $sections    = Msection::aktif()->get();
+        $sectionAktif = $sectionId ? Msection::find($sectionId) : null;
+
+        // Hitung antrian per pasien (untuk display di tabel)
+        $reservasiHariIni = Reservasi::with('section')
+            ->whereDate('tanggal_reservasi', today())
+            ->whereIn('status', ['pending', 'dikonfirmasi'])
+            ->when($sectionId, fn ($q) => $q->where('section_id', $sectionId))
+            ->get()
+            ->keyBy('pasien_id');
+
+        return view('pages.dokter.pasien.index', compact(
+            'pasiens', 'sections', 'sectionAktif', 'reservasiHariIni'
+        ));
     }
 
     /**

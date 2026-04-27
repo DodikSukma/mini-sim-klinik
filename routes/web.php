@@ -20,6 +20,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\LaporanController;
+use App\Http\Controllers\Admin\ReservasiController as AdminReservasiController;
 
 // --- Controllers: Dokter ---
 use App\Http\Controllers\Dokter\DashboardController as DokterDashboardController;
@@ -30,6 +31,7 @@ use App\Http\Controllers\Dokter\PasienController as DokterPasienController;
 use App\Http\Controllers\Dokter\DokumenController as DokterDokumenController;
 use App\Http\Controllers\Dokter\CpptController;
 use App\Http\Controllers\Dokter\OrderResepDokterController;
+use App\Http\Controllers\Dokter\SectionController as DokterSectionController;
 
 // --- Controllers: Apoteker ---
 use App\Http\Controllers\Apoteker\DashboardController as ApotekerDashboardController;
@@ -73,6 +75,10 @@ Route::middleware(['auth', 'role:admin'])
         Route::resource('users', UserController::class);
         Route::get('/laporan/kunjungan',    [LaporanController::class, 'kunjungan'])->name('laporan.kunjungan');
         Route::get('/laporan/export/excel', [LaporanController::class, 'exportExcel'])->name('laporan.export.excel');
+
+        // Manajemen Reservasi (Menunggu / Selesai / Batal)
+        Route::get ('/reservasi',             [AdminReservasiController::class, 'index'])->name('reservasi.index');
+        Route::post('/reservasi/{id}/status', [AdminReservasiController::class, 'updateStatus'])->name('reservasi.status');
     });
 
 
@@ -86,6 +92,9 @@ Route::middleware(['auth', 'role:dokter'])
     ->name('dokter.')
     ->group(function () {
         Route::get('/dashboard', [DokterDashboardController::class, 'index'])->name('dashboard');
+
+        // Set active section/poli (dipakai navbar select2 → simpan ke session)
+        Route::post('/section/set', [DokterSectionController::class, 'set'])->name('section.set');
 
         // Rekam Medis (Mini EMR) - core fitur dokter
         Route::get   ('/rekam-medis',            [RekamMedisController::class, 'index'])->name('rekam-medis.index');
@@ -162,6 +171,13 @@ Route::middleware(['auth', 'role:pasien'])
         Route::get ('/jadwal-dokter', [ReservasiController::class, 'jadwalDokter'])->name('jadwal');
         Route::get ('/reservasi',     [ReservasiController::class, 'index'])->name('reservasi.index');
         Route::post('/reservasi',     [ReservasiController::class, 'store'])->name('reservasi.store');
+
+        // Flow konfirmasi (sesuai screenshot: pilih → konfirmasi → success → cetak)
+        Route::get ('/reservasi/{id}/konfirmasi', [ReservasiController::class, 'konfirmasiPage'])->name('reservasi.konfirmasi');
+        Route::post('/reservasi/{id}/confirm',    [ReservasiController::class, 'confirm'])->name('reservasi.confirm');
+        Route::get ('/reservasi/{id}/success',    [ReservasiController::class, 'successPage'])->name('reservasi.success');
+        Route::get ('/reservasi/{id}/print',      [ReservasiController::class, 'print'])->name('reservasi.print');
+
         Route::delete('/reservasi/{id}', [ReservasiController::class, 'cancel'])->name('reservasi.cancel');
 
         // Riwayat EMR (READ-ONLY)

@@ -17,7 +17,7 @@ class JadwalDokter extends Model
     protected $table = 'jadwal_dokters';
 
     protected $fillable = [
-        'dokter_id', 'hari', 'jam_mulai', 'jam_selesai', 'kuota', 'aktif',
+        'dokter_id', 'section_id', 'hari', 'jam_mulai', 'jam_selesai', 'kuota', 'aktif',
     ];
 
     protected $casts = [
@@ -28,6 +28,11 @@ class JadwalDokter extends Model
     public function dokter(): BelongsTo
     {
         return $this->belongsTo(User::class, 'dokter_id');
+    }
+
+    public function section(): BelongsTo
+    {
+        return $this->belongsTo(Msection::class, 'section_id');
     }
 
     public function reservasis(): HasMany

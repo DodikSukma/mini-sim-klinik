@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\JadwalDokter;
 use App\Models\Mdokumen;
+use App\Models\Msection;
 use App\Models\Obat;
 use App\Models\Pasien;
 use App\Models\User;
@@ -90,11 +91,35 @@ class DatabaseSeeder extends Seeder
         }
 
         // ============================================
-        // 3) Jadwal praktik dokter default
+        // 3a) Master Section / Poli Klinik
         // ============================================
+        // Tambah poli baru tinggal append di array ini.
+        $sections = [
+            ['umum', 'Poli Klinik Umum', 'A', 'fa-stethoscope',     1],
+            ['mata', 'Poli Klinik Mata', 'B', 'fa-eye',             2],
+            // ['gigi', 'Poli Klinik Gigi', 'C', 'fa-tooth',           3],
+        ];
+        $sectionMap = [];
+        foreach ($sections as [$slug, $nama, $kode, $icon, $urutan]) {
+            $sec = Msection::create([
+                'slug'         => $slug,
+                'nama'         => $nama,
+                'kode_antrian' => $kode,
+                'icon'         => $icon,
+                'aktif'        => true,
+                'urutan'       => $urutan,
+            ]);
+            $sectionMap[$slug] = $sec->id;
+        }
+
+        // ============================================
+        // 3b) Jadwal praktik dokter default
+        // ============================================
+        // Default: dokter ini praktik di Poli Umum (Senin, Rabu, Jumat).
         foreach (['Senin', 'Rabu', 'Jumat'] as $hari) {
             JadwalDokter::create([
                 'dokter_id'   => $dokter->id,
+                'section_id'  => $sectionMap['umum'],
                 'hari'        => $hari,
                 'jam_mulai'   => '08:00',
                 'jam_selesai' => '12:00',

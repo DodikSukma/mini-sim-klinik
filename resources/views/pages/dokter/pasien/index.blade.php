@@ -3,6 +3,8 @@
 @section('title', 'Registrasi Pasien')
 
 @push('styles')
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
 <style>
     .filter-bar {
         background: rgba(255,255,255,0.85);
@@ -48,6 +50,13 @@
         font-size: 0.75rem;
         font-weight: 700;
     }
+    .section-banner {
+        background: linear-gradient(135deg, rgba(16,185,129,.08), rgba(4,120,87,.06));
+        border: 1px solid rgba(16,185,129,.15);
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        margin-bottom: 16px;
+    }
 </style>
 @endpush
 
@@ -59,19 +68,43 @@
         <h3 class="page-title">Daftar Pasien</h3>
     </div>
 
+    {{-- Banner: section aktif --}}
+    @if($sectionAktif)
+        <div class="section-banner d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fas fa-clinic-medical me-1" style="color:var(--medical-dark-green)"></i>
+                Filter aktif: <strong>{{ $sectionAktif->nama }}</strong>
+                <small class="text-muted">— hanya pasien dengan reservasi aktif di poli ini.</small>
+            </div>
+            <a href="{{ route('dokter.pasien.index') }}" class="btn btn-sm btn-light border">
+                <i class="fas fa-times me-1"></i>Hapus Filter
+            </a>
+        </div>
+    @endif
+
     {{-- Filter bar --}}
     <div class="filter-bar">
-        <form method="GET" action="{{ route('dokter.pasien.index') }}" class="row g-3 align-items-center">
+        <form method="GET" action="{{ route('dokter.pasien.index') }}" class="row g-3 align-items-end">
             <div class="col-md-4">
+                <label class="form-label small fw-bold mb-1">Cari Pasien</label>
                 <input type="text" name="search" value="{{ request('search') }}"
-                       class="form-control" placeholder="Cari nama pasien / no. telp...">
+                       class="form-control" placeholder="Nama / no. telp...">
             </div>
             <div class="col-md-3">
+                <label class="form-label small fw-bold mb-1">Filter Poli</label>
+                <select name="section_id" id="filterSection" class="form-select">
+                    <option value="">Semua poli</option>
+                    @foreach($sections as $s)
+                        <option value="{{ $s->id }}" @selected(($sectionAktif->id ?? null) == $s->id)>{{ $s->nama }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-2">
                 <button type="submit" class="btn btn-medical w-100">
                     <i class="fas fa-search me-1"></i> Cari
                 </button>
             </div>
-            @if(request('search'))
+            @if(request('search') || request('section_id'))
                 <div class="col-md-2">
                     <a href="{{ route('dokter.pasien.index') }}" class="btn btn-outline-secondary w-100">
                         <i class="fas fa-times me-1"></i> Reset
@@ -89,9 +122,10 @@
                     <thead>
                         <tr>
                             <th class="text-center">Action</th>
+                            <th>Antrian</th>
                             <th>NRM</th>
                             <th>Nama Pasien</th>
-                            <th>Jenis Kelamin</th>
+                            <th>JK</th>
                             <th>Tanggal Lahir</th>
                             <th>No. Telp</th>
                             <th class="text-center">Status</th>
@@ -99,11 +133,24 @@
                     </thead>
                     <tbody>
                         @forelse($pasiens as $p)
+                            @php $resHariIni = $reservasiHariIni[$p->id] ?? null; @endphp
                             <tr>
                                 <td class="text-center">
                                     <a href="{{ route('dokter.pasien.dashboard', $p->id) }}" class="btn-emr">
                                         <i class="fas fa-notes-medical me-1"></i>EMR
                                     </a>
+                                </td>
+                                <td>
+                                    @if($resHariIni)
+                                        <code style="font-weight:700;color:var(--medical-dark-green)">{{ $resHariIni->no_antrian }}</code>
+                                        @if($resHariIni->layanan === 'bpjs')
+                                            <br><small class="badge bg-primary">BPJS</small>
+                                        @else
+                                            <br><small class="badge bg-success">UMUM</small>
+                                        @endif
+                                    @else
+                                        <span class="text-muted small">—</span>
+                                    @endif
                                 </td>
                                 <td>
                                     <code style="color:var(--medical-dark-green);font-weight:600;">{{ str_pad($p->id, 6, '0', STR_PAD_LEFT) }}</code>
@@ -128,9 +175,9 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center text-muted py-4">
+                                <td colspan="8" class="text-center text-muted py-4">
                                     <i class="fas fa-inbox fa-2x mb-2 d-block text-muted"></i>
-                                    Belum ada data pasien.
+                                    Tidak ada pasien sesuai filter.
                                 </td>
                             </tr>
                         @endforelse
@@ -138,7 +185,6 @@
                 </table>
             </div>
 
-            {{-- Pagination --}}
             @if($pasiens->hasPages())
                 <div class="d-flex justify-content-between align-items-center mt-3">
                     <small class="text-muted">
@@ -150,3 +196,19 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    $(function () {
+        $('#filterSection').select2({
+            theme: 'bootstrap-5',
+            placeholder: 'Semua poli',
+            allowClear: true,
+        }).on('change', function () {
+            // Auto-submit form saat ganti poli
+            $(this).closest('form').submit();
+        });
+    });
+</script>
+@endpush
