@@ -110,7 +110,9 @@ class SuratKeteranganSakitController extends Controller
             'sks'    => $sks,
             'pasien' => $pasien,
         ])->setPaper('A4', 'portrait');
-        $noSuratConvert = str_replace('/','_','$sks->no_surat');
+
+        // Sanitize no_surat untuk filename (slash → underscore biar aman di OS)
+        $noSuratConvert = str_replace('/', '_', $sks->no_surat);
         return $pdf->stream("surat-sakit-{$noSuratConvert}.pdf");
     }
 }

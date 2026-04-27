@@ -480,6 +480,7 @@
                         @if(auth()->user()->role === 'admin')
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}"><i class="fas fa-gauge me-1"></i> Dashboard</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.users.index') }}"><i class="fas fa-users me-1"></i> User</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ route('admin.reservasi.index') }}"><i class="fas fa-book-medical me-1"></i> Reservasi</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.laporan.kunjungan') }}"><i class="fas fa-chart-line me-1"></i> Laporan</a></li>
                         @elseif(auth()->user()->role === 'dokter')
                             <li class="nav-item"><a class="nav-link" href="{{ route('dokter.dashboard') }}"><i class="fas fa-gauge me-1"></i> Dashboard</a></li>
@@ -501,6 +502,31 @@
 
                 <ul class="navbar-nav">
                     @auth
+                        {{-- Section/Poli selector — khusus dokter, persistent di session --}}
+                        @if(auth()->user()->role === 'dokter')
+                            @php
+                                // Defensive: kalau migration msections belum dijalankan, jangan error.
+                                // Pakai try/catch supaya navbar tetap render.
+                                try {
+                                    $navSections = \App\Models\Msection::aktif()->get();
+                                } catch (\Throwable $e) {
+                                    $navSections = collect();
+                                }
+                                $activeSecId = session('dokter_section_id');
+                            @endphp
+                            @if($navSections->isNotEmpty())
+                                <li class="nav-item d-flex align-items-center me-2">
+                                    <select id="navSectionSelect" class="form-select form-select-sm"
+                                            style="min-width:180px;border:1px solid var(--medical-green);">
+                                        <option value="">Semua Poli</option>
+                                        @foreach($navSections as $s)
+                                            <option value="{{ $s->id }}" @selected($activeSecId == $s->id)>{{ $s->nama }}</option>
+                                        @endforeach
+                                    </select>
+                                </li>
+                            @endif
+                        @endif
+
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
                                 <i class="fas fa-user-circle me-1" style="color: var(--medical-green);"></i> {{ auth()->user()->name }}
@@ -575,12 +601,38 @@
         // Loading Effect Script
         document.addEventListener('DOMContentLoaded', function() {
             const loader = document.getElementById('global-loader');
-            
+
             document.querySelectorAll('form').forEach(form => {
                 form.addEventListener('submit', function(e) {
                     if (this.checkValidity()) {
                         loader.classList.add('active');
                     }
+                });
+            });
+        });
+
+        // ============================================================
+        // Section Selector di Navbar (khusus dokter)
+        // ============================================================
+        // Ketika dokter ganti pilihan poli di navbar, persist ke session
+        // via AJAX, lalu reload halaman supaya filter pasien ter-update.
+        $(function () {
+            $('#navSectionSelect').on('change', function () {
+                const sectionId = $(this).val() || null;
+                $.ajax({
+                    url: '{{ url("/dokter/section/set") }}',
+                    type: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        section_id: sectionId,
+                    },
+                })
+                .done(function (res) {
+                    // Reload halaman biar filter list pasien re-evaluate
+                    window.location.reload();
+                })
+                .fail(function () {
+                    Swal.fire('Gagal', 'Tidak bisa update filter poli.', 'error');
                 });
             });
         });
