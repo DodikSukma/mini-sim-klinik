@@ -467,8 +467,9 @@
 
     <nav class="navbar navbar-expand-lg navbar-medical sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="{{ url('/') }}">
-                <i class="fas fa-clinic-medical me-2"></i>SIM Klinik
+            <a class="navbar-brand d-flex align-items-center" href="{{ url('/') }}">
+                <img src="{{ asset('images/logo-klinik.png') }}" alt="SIM Klinik"
+                     style="height:38px;width:auto;object-fit:contain;">
             </a>
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
                 <span class="fas fa-bars fa-lg" style="color: var(--medical-dark-green);"></span>
@@ -480,6 +481,7 @@
                         @if(auth()->user()->role === 'admin')
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}"><i class="fas fa-gauge me-1"></i> Dashboard</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.users.index') }}"><i class="fas fa-users me-1"></i> User</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ route('admin.pasien.index') }}"><i class="fas fa-user-injured me-1"></i> Pasien</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.reservasi.index') }}"><i class="fas fa-book-medical me-1"></i> Reservasi</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.laporan.kunjungan') }}"><i class="fas fa-chart-line me-1"></i> Laporan</a></li>
                         @elseif(auth()->user()->role === 'dokter')

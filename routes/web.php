@@ -20,6 +20,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\LaporanController;
+use App\Http\Controllers\Admin\PasienController as AdminPasienController;
 use App\Http\Controllers\Admin\ReservasiController as AdminReservasiController;
 
 // --- Controllers: Dokter ---
@@ -73,6 +74,7 @@ Route::middleware(['auth', 'role:admin'])
     ->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::resource('users', UserController::class);
+        Route::get('/pasien', [AdminPasienController::class, 'index'])->name('pasien.index');
         Route::get('/laporan/kunjungan',    [LaporanController::class, 'kunjungan'])->name('laporan.kunjungan');
         Route::get('/laporan/export/excel', [LaporanController::class, 'exportExcel'])->name('laporan.export.excel');
 
@@ -168,7 +170,8 @@ Route::middleware(['auth', 'role:pasien'])
     ->group(function () {
         Route::get('/dashboard', [PasienDashboardController::class, 'index'])->name('dashboard');
 
-        Route::get ('/jadwal-dokter', [ReservasiController::class, 'jadwalDokter'])->name('jadwal');
+        Route::get ('/jadwal-dokter',             [ReservasiController::class, 'jadwalDokter'])->name('jadwal');
+        Route::get ('/api/jadwals/{sectionId}',   [ReservasiController::class, 'jadwalsBySection'])->name('api.jadwals-by-section');
         Route::get ('/reservasi',     [ReservasiController::class, 'index'])->name('reservasi.index');
         Route::post('/reservasi',     [ReservasiController::class, 'store'])->name('reservasi.store');
 

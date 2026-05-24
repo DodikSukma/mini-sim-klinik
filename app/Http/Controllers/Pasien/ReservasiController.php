@@ -33,6 +33,32 @@ use Symfony\Component\HttpFoundation\Response;
 class ReservasiController extends Controller
 {
     /* ========================================================================
+     * 0. API: Ambil Jadwal Dokter Aktif per Section (JSON)
+     * Dipakai AJAX di wizard pemilihan poli → dokter.
+     * ======================================================================*/
+    public function jadwalsBySection(int $sectionId): JsonResponse
+    {
+        $jadwals = JadwalDokter::with('dokter')
+            ->where('section_id', $sectionId)
+            ->aktif()
+            ->orderBy('hari')
+            ->orderBy('jam_mulai')
+            ->get();
+
+        return response()->json([
+            'status' => 'success',
+            'data'   => $jadwals->map(fn ($j) => [
+                'id'          => $j->id,
+                'dokter'      => $j->dokter?->name ?? '-',
+                'hari'        => $j->hari,
+                'jam_mulai'   => substr($j->jam_mulai ?? '', 0, 5),
+                'jam_selesai' => substr($j->jam_selesai ?? '', 0, 5),
+                'kuota'       => $j->kuota,
+            ]),
+        ]);
+    }
+
+    /* ========================================================================
      * 1. List Jadwal Dokter
      * ======================================================================*/
     public function jadwalDokter(): View

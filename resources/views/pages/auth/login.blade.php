@@ -6,8 +6,8 @@
     <div class="row justify-content-center align-items-center" style="min-height: 70vh;">
         <div class="col-md-5 col-lg-4">
             <div class="text-center mb-4">
-                <div class="d-inline-flex justify-content-center align-items-center rounded-3 shadow-sm mb-3" style="width: 76px; height: 76px; background: linear-gradient(135deg, var(--medical-green), var(--medical-dark-green)); box-shadow: 0 8px 24px rgba(16,185,129,0.3);">
-                    <i class="fas fa-clinic-medical fa-2x text-white"></i>
+                <div class="d-inline-flex justify-content-center align-items-center rounded-3 shadow-sm mb-3">
+                    <img src="{{ asset('images/logo-klinik.png') }}" alt="Logo Klinik" style="width: 76px; height: 76px; object-fit: contain;">
                 </div>
                 <h3 class="fw-bold" style="color: var(--medical-dark-green);">Selamat Datang Kembali</h3>
                 <p class="text-muted">Silakan masuk ke akun SIM Klinik Anda</p>
