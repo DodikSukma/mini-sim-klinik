@@ -6,8 +6,8 @@
     <div class="row justify-content-center pt-2 pb-5">
         <div class="col-md-9 col-lg-8">
             <div class="text-center mb-4">
-                <div class="d-inline-flex justify-content-center align-items-center rounded-3 shadow-sm mb-3" style="width: 76px; height: 76px; background: linear-gradient(135deg, var(--medical-green), var(--medical-dark-green)); box-shadow: 0 8px 24px rgba(16,185,129,0.3);">
-                    <i class="fas fa-user-plus fa-2x text-white"></i>
+                <div class="d-inline-flex justify-content-center align-items-center rounded-3 shadow-sm mb-3">
+                    <img src="{{ asset('images/logo-klinik.png') }}" alt="Logo Klinik" style="width: 76px; height: 76px; object-fit: contain;">
                 </div>
                 <h3 class="fw-bold" style="color: var(--medical-dark-green);">Pendaftaran Pasien</h3>
                 <p class="text-muted">Isi formulir di bawah ini dengan data yang benar</p>

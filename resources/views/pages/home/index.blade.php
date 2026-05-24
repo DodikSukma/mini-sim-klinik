@@ -75,8 +75,9 @@
 
 @section('content')
     <div class="hero-section">
-        <div class="hero-icon">
-            <i class="fas fa-clinic-medical"></i>
+        <div class="hero-icon" style="background:none;box-shadow:none;border-radius:0;width:auto;height:auto;padding:0;display:inline-block;">
+            <img src="{{ asset('images/logo-klinik.png') }}" alt="SIM Klinik"
+                 style="height:100px;width:auto;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(16,185,129,0.3));animation:float 3s ease-in-out infinite;">
         </div>
         <h1>SIM Klinik</h1>
         <p class="lead">Sistem Informasi Manajemen Klinik Terintegrasi — Kelola kunjungan pasien, rekam medis elektronik, stok obat, dan laporan klinik dalam satu platform modern.</p>

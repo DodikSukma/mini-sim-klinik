@@ -31,9 +31,10 @@ class PasienController extends Controller
      */
     public function index(Request $request)
     {
-        // Section aktif dari session (di-set lewat select2 di navbar)
-        // Bisa di-override per request via ?section_id=
-        $sectionId = $request->get('section_id', session('dokter_section_id'));
+        // Gunakan section_id dari URL saja (explicit), bukan session,
+        // supaya dokter tetap bisa lihat SEMUA pasien tanpa terblokir filter poli.
+        // Tombol "Hapus Filter" di view akan benar-benar menghapus filter.
+        $sectionId = $request->get('section_id');
 
         $query = Pasien::query()
             ->with(['user'])
