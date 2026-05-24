@@ -22,6 +22,8 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\PasienController as AdminPasienController;
 use App\Http\Controllers\Admin\ReservasiController as AdminReservasiController;
+use App\Http\Controllers\Admin\SectionController;
+use App\Http\Controllers\Admin\JadwalDokterController as AdminJadwalDokterController;
 
 // --- Controllers: Dokter ---
 use App\Http\Controllers\Dokter\DashboardController as DokterDashboardController;
@@ -81,6 +83,14 @@ Route::middleware(['auth', 'role:admin'])
         // Manajemen Reservasi (Menunggu / Selesai / Batal)
         Route::get ('/reservasi',             [AdminReservasiController::class, 'index'])->name('reservasi.index');
         Route::post('/reservasi/{id}/status', [AdminReservasiController::class, 'updateStatus'])->name('reservasi.status');
+
+        // Manajemen Poliklinik (Msection) - CRUD
+        Route::resource('sections', SectionController::class)
+            ->only(['index', 'store', 'update', 'destroy']);
+
+        // Manajemen Jadwal Dokter - CRUD
+        Route::resource('jadwals', AdminJadwalDokterController::class)
+            ->only(['index', 'store', 'update', 'destroy']);
     });
 
 

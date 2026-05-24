@@ -482,6 +482,8 @@
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}"><i class="fas fa-gauge me-1"></i> Dashboard</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.users.index') }}"><i class="fas fa-users me-1"></i> User</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.pasien.index') }}"><i class="fas fa-user-injured me-1"></i> Pasien</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ route('admin.sections.index') }}"><i class="fas fa-clinic-medical me-1"></i> Poli</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ route('admin.jadwals.index') }}"><i class="fas fa-calendar-alt me-1"></i> Jadwal</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.reservasi.index') }}"><i class="fas fa-book-medical me-1"></i> Reservasi</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.laporan.kunjungan') }}"><i class="fas fa-chart-line me-1"></i> Laporan</a></li>
                         @elseif(auth()->user()->role === 'dokter')
