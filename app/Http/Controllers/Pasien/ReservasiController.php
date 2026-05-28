@@ -135,6 +135,8 @@ class ReservasiController extends Controller
                 'jadwal_id'         => $data['jadwal_id'],
                 'section_id'        => $data['section_id'],
                 'layanan'           => $data['layanan'],
+                // Simpan no BPJS hanya saat layanan BPJS; kosongkan untuk umum
+                'no_bpjs'           => $data['layanan'] === 'bpjs' ? ($data['no_bpjs'] ?? null) : null,
                 'no_antrian'        => $noAntrian,
                 'tanggal_reservasi' => $data['tanggal_reservasi'],
                 'status'            => 'pending',

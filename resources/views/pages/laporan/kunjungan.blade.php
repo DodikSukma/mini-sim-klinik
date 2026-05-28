@@ -95,6 +95,12 @@
                                 <td>
                                     @if($k->layanan === 'bpjs')
                                         <span class="badge bg-primary">BPJS</span>
+                                        @if($k->no_bpjs)
+                                            <br>
+                                            <code style="font-size:.72rem;color:#1d4ed8;letter-spacing:.04em;">
+                                                {{ $k->no_bpjs }}
+                                            </code>
+                                        @endif
                                     @else
                                         <span class="badge bg-success">UMUM</span>
                                     @endif

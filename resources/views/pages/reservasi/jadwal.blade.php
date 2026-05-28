@@ -154,13 +154,13 @@
                 <input type="hidden" name="jadwal_id"  id="formJadwalId">
 
                 {{-- Jenis Layanan --}}
-                <div class="mb-4">
+                <div class="mb-3">
                     <label class="form-label fw-bold">
                         Jenis Layanan <span class="text-danger">*</span>
                     </label>
                     <div class="d-flex gap-3">
                         <label class="layanan-option flex-fill">
-                            <input type="radio" name="layanan" value="bpjs" required>
+                            <input type="radio" name="layanan" value="bpjs" id="layananBpjs" required>
                             <div class="layanan-card">
                                 <i class="fas fa-id-card-clip text-primary"></i>
                                 <strong class="d-block mt-2">BPJS</strong>
@@ -168,13 +168,38 @@
                             </div>
                         </label>
                         <label class="layanan-option flex-fill">
-                            <input type="radio" name="layanan" value="umum" required>
+                            <input type="radio" name="layanan" value="umum" id="layananUmum" required>
                             <div class="layanan-card">
                                 <i class="fas fa-money-bill-wave text-success"></i>
                                 <strong class="d-block mt-2">Umum</strong>
                                 <small class="text-muted">Bayar tunai</small>
                             </div>
                         </label>
+                    </div>
+                </div>
+
+                {{-- No. BPJS — tampil hanya saat layanan = BPJS --}}
+                <div id="bpjsInputWrap" class="mb-4" style="display:none;">
+                    <div class="p-3 rounded-3" style="background:rgba(59,130,246,0.06);border:1.5px solid rgba(59,130,246,0.25);">
+                        <label class="form-label fw-bold" for="noBpjs">
+                            <i class="fas fa-id-card-clip text-primary me-1"></i>
+                            Nomor Kartu BPJS Kesehatan <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" name="no_bpjs" id="noBpjs"
+                               class="form-control form-control-lg"
+                               maxlength="13"
+                               inputmode="numeric"
+                               pattern="\d{13}"
+                               placeholder="Masukkan 13 digit nomor BPJS"
+                               autocomplete="off"
+                               style="font-size:1.1rem;letter-spacing:.12em;font-weight:600;">
+                        <div class="d-flex justify-content-between mt-1">
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Sesuai angka di bagian belakang kartu BPJS Kesehatan Anda.
+                            </small>
+                            <small id="bpjsCharCount" class="fw-semibold" style="color:#3b82f6;">0 / 13</small>
+                        </div>
                     </div>
                 </div>
 
@@ -474,6 +499,36 @@ $(function () {
                 setStep(1);
             });
     }
+
+    /* ==============================================================
+       Tampil / sembunyikan input No. BPJS berdasarkan pilihan layanan
+    ============================================================== */
+    $(document).on('change', 'input[name="layanan"]', function () {
+        if ($(this).val() === 'bpjs') {
+            $('#bpjsInputWrap').slideDown(220);
+            $('#noBpjs').prop('required', true).focus();
+        } else {
+            $('#bpjsInputWrap').slideUp(220);
+            $('#noBpjs').prop('required', false).val('');
+            $('#bpjsCharCount').text('0 / 13').css('color', '#3b82f6');
+        }
+    });
+
+    /* Counter digit nomor BPJS + validasi visual */
+    $(document).on('input', '#noBpjs', function () {
+        // Izinkan hanya digit, buang karakter lain
+        this.value = this.value.replace(/\D/g, '').slice(0, 13);
+        const len  = this.value.length;
+        const $ctr = $('#bpjsCharCount');
+        $ctr.text(len + ' / 13');
+        if (len === 13) {
+            $ctr.css('color', '#10b981');     // hijau — sudah lengkap
+        } else if (len > 0) {
+            $ctr.css('color', '#f59e0b');     // kuning — sedang diketik
+        } else {
+            $ctr.css('color', '#3b82f6');     // biru — kosong
+        }
+    });
 
     /* ==============================================================
        Helper: escape HTML (cegah XSS dari data server)
