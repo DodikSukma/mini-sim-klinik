@@ -144,6 +144,12 @@
                 <td class="label">Jenis Layanan</td>
                 <td class="value">: {{ strtoupper($reservasi->layanan) }}</td>
             </tr>
+            @if($reservasi->layanan === 'bpjs' && $reservasi->no_bpjs)
+            <tr>
+                <td class="label">No. BPJS</td>
+                <td class="value">: <strong>{{ $reservasi->no_bpjs }}</strong></td>
+            </tr>
+            @endif
             <tr>
                 <td class="label">Status</td>
                 <td class="value">: {{ strtoupper($reservasi->status_label) }}</td>

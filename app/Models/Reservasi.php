@@ -32,6 +32,7 @@ class Reservasi extends Model
         'jadwal_id',
         'section_id',
         'layanan',
+        'no_bpjs',
         'no_antrian',
         'tanggal_reservasi',
         'status',

@@ -50,6 +50,16 @@
                             <span class="label">Layanan</span>
                             <span class="value">: <strong>{{ strtoupper($reservasi->layanan) }}</strong></span>
                         </div>
+                        @if($reservasi->layanan === 'bpjs' && $reservasi->no_bpjs)
+                            <div class="detail-row">
+                                <span class="label">No. BPJS</span>
+                                <span class="value">:
+                                    <code style="font-size:.95rem;font-weight:700;color:#1d4ed8;letter-spacing:.08em;">
+                                        {{ $reservasi->no_bpjs }}
+                                    </code>
+                                </span>
+                            </div>
+                        @endif
                         <div class="detail-row">
                             <span class="label">Poli</span>
                             <span class="value">: {{ $reservasi->section->nama ?? '-' }}</span>
