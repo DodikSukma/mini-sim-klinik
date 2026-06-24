@@ -79,6 +79,15 @@ class PasienController extends Controller
      */
     public function dashboard(Pasien $pasien)
     {
+        // Fetch the active/latest reservation today/overall for this patient matching this doctor's schedule
+        $activeReservasi = Reservasi::where('pasien_id', $pasien->id)
+            ->whereIn('status', ['pending', 'dikonfirmasi', 'selesai'])
+            ->whereHas('jadwal', function ($q) {
+                $q->where('dokter_id', auth()->id());
+            })
+            ->latest()
+            ->first();
+
         // Master dokumen untuk populate select2 "Tambah Formulir"
         $mdokumens = Mdokumen::aktif()->get();
 
@@ -120,7 +129,30 @@ class PasienController extends Controller
 
         return view('pages.dokter.pasien.dashboard', compact(
             'pasien', 'mdokumens', 'assesmens', 'cppts', 'reseps', 'obats',
-            'rekamMedis', 'allPasiens'
+            'rekamMedis', 'allPasiens', 'activeReservasi'
         ));
+    }
+
+    /**
+     * Confirm the completion of a patient examination by the Doctor.
+     */
+    public function selesaiPemeriksaan(Request $request, Pasien $pasien, Reservasi $reservasi)
+    {
+        // Validate reservation ownership
+        if ($reservasi->pasien_id !== $pasien->id || $reservasi->jadwal->dokter_id !== auth()->id()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Invalid reservation or reservation does not belong to this doctor.'
+            ], 403);
+        }
+
+        // Update reservation status to selesai
+        $reservasi->update(['status' => 'selesai']);
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Status pemeriksaan pasien berhasil diperbarui menjadi Selesai.',
+            'redirect' => route('dokter.pasien.dashboard', $pasien->id)
+        ]);
     }
 }

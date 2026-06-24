@@ -339,6 +339,25 @@
                 </div>
             </div>
 
+            @if($activeReservasi)
+                <div class="sidebar-section">
+                    <div class="section-title"><span><i class="fas fa-user-check me-1"></i>STATUS KUNJUNGAN</span></div>
+                    <div class="p-3 rounded mb-2 border text-center" style="background: rgba(16, 185, 129, 0.05); border-color: rgba(16, 185, 129, 0.15) !important;">
+                        <span class="badge bg-{{ $activeReservasi->status_badge }}">{{ strtoupper($activeReservasi->status_label) }}</span>
+                        <div class="small fw-bold text-dark mt-2">No. Antrian: {{ $activeReservasi->no_antrian }}</div>
+                        <div class="small text-muted">Poliklinik: {{ $activeReservasi->section->nama ?? '-' }}</div>
+                    </div>
+                    @if($activeReservasi->status !== 'selesai')
+                        <form action="{{ route('dokter.pasien.selesai-periksa', [$pasien->id, $activeReservasi->id]) }}" method="POST" class="ajax-form">
+                            @csrf
+                            <button type="submit" class="btn btn-success w-100 fw-bold shadow-sm" style="background: linear-gradient(135deg, #10b981, #059669); border: none;">
+                                <i class="fas fa-check-circle me-1"></i>Selesai Pemeriksaan
+                            </button>
+                        </form>
+                    @endif
+                </div>
+            @endif
+
             <div class="sidebar-section">
                 <div class="section-title"><span><i class="fas fa-id-card me-1"></i>DETAIL PASIEN</span></div>
                 <div class="reg-detail">
