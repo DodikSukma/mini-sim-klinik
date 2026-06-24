@@ -134,6 +134,9 @@ Route::middleware(['auth', 'role:dokter'])
             Route::get('/',               [DokterPasienController::class, 'index'])->name('index');
             Route::get('/{pasien}',       [DokterPasienController::class, 'dashboard'])->name('dashboard');
 
+            // Route for doctor to confirm completed examination
+            Route::post('/{pasien}/selesai-periksa/{reservasi}', [DokterPasienController::class, 'selesaiPemeriksaan'])->name('selesai-periksa');
+
             // ---- Dokumen (modular, dispatcher via slug + config) ----
             Route::get   ('/{pasien}/dokumen/form',                 [DokterDokumenController::class, 'form'])->name('dokumen.form');
             Route::post  ('/{pasien}/dokumen/store/{slug}',         [DokterDokumenController::class, 'store'])->name('dokumen.store');
